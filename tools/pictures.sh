@@ -8,7 +8,7 @@
 # All are in the black theme, as the website is black. The laptop and the case at its top are drawn by scene/draw.sh.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-only="${1:-}" out="${OUT:-$PWD/docs/img}" code="${APP:-$PWD/../vamp-live/app}" site=
+only="${1:-}" out="${OUT:-$PWD/docs/img}" code="${APP:-$PWD/../vamp-live}" site=
 app="$code/target/debug/livestems"
 mkdir -p "$out"
 work=$(mktemp -d)
