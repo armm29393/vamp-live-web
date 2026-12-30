@@ -13,6 +13,8 @@
   const STEMS = ['Drums', 'Loop', 'Bass', 'Piano', 'EG', 'Strings']
   // brings the loudest place of each stem to 0.6, as in the app
   const GAIN = [0.38, 1.285, 0.355, 0.337, 0.87, 0.4645]
+  // and the click, heard over the band without hurting
+  const CLICK = 0.3
 
   // ---- the band
 
@@ -70,21 +72,21 @@
     } else if (energy !== 2 || last) for (const v of [0, 7, 12 + third]) note(out, 0, BAR * 0.95, low + v, 0.4, 3)
     return out
   }
-  /** The app's own click: a dry stick on wood, higher on the one. */
+  /** The app's click as a new computer has it: two plain beeps, the higher one on the one. Their loudness is given every 4 ms. */
   function tick(one) {
-    const [f, amp] = one ? [2100, 0.95] : [1560, 0.8], n = Math.floor(0.042 * RATE), out = new Float32Array(n), rnd = noise(0x51f15eed), { sin, exp } = Math
-    for (let i = 0; i < n; i++) {
-      const t = i / RATE
-      out[i] = (sin(TAU * f * t) * exp(-t * 120) + sin(TAU * f * 2.71 * t) * 0.45 * exp(-t * 260) + rnd() * 0.5 * exp(-t * 1400)) * amp * Math.min(t / 0.0002, 1) * (1 - i / n)
-    }
-    return out
+    const [f, fade] = one ? [1336, [1, 0.925, 0.828, 0.681, 0.526, 0.418, 0.31, 0.204, 0.165, 0.149, 0.084, 0.027, 0]]
+      : [1000, [0.982, 0.922, 0.826, 0.718, 0.599, 0.474, 0.349, 0.235, 0.14, 0.07, 0.018, 0.002, 0]]
+    return Float32Array.from({ length: Math.floor(0.048 * RATE) }, (_, i) => {
+      const t = i / RATE, at = t / 0.004, k = Math.min(Math.floor(at), 11)
+      return Math.sin(TAU * f * t) * (fade[k] + (fade[k + 1] - fade[k]) * (at - k)) * Math.min(t / 0.0002, 1) * 0.9
+    })
   }
   /** What the band plays in one bar of a section. */
   const plan = (sec, i) => (sec.look === 'ending' && i === sec.bars - 1 ? { energy: 1, chord: 0, last: true } : { energy: sec.energy, chord: CHORDS[sec.row][i % 4], last: false })
 
   // without a page there is only the song, for measuring it
   if (typeof document === 'undefined') {
-    globalThis.stage = { RATE, BAR, SONG, STEMS, GAIN, bar, tick, plan }
+    globalThis.stage = { RATE, BAR, SONG, STEMS, GAIN, CLICK, bar, tick, plan }
     return
   }
   const root = document.getElementById('stage')
@@ -124,7 +126,7 @@
     music.gain.value = 0.34
     music.connect(all)
     clicks = ctx.createGain()
-    clicks.gain.value = band ? 0.5 : 0
+    clicks.gain.value = band ? CLICK : 0
     clicks.connect(all)
     const lane = (to, gain) => {
       const g = ctx.createGain(), ear = ctx.createAnalyser()
@@ -360,7 +362,7 @@
       band = i === 0
       views.forEach((w, k) => w.setAttribute('aria-pressed', k === i))
       root.dataset.ears = band ? 'band' : 'hall'
-      clicks?.gain.setTargetAtTime(band ? 0.5 : 0, ctx.currentTime, 0.01)
+      clicks?.gain.setTargetAtTime(band ? CLICK : 0, ctx.currentTime, 0.01)
       draw()
     }
   })

@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { performance } from 'node:perf_hooks'
 
 ;(0, eval)(readFileSync(new URL('../docs/stage.js', import.meta.url), 'utf8'))
-const { RATE, BAR, SONG, STEMS, GAIN, bar, tick, plan } = globalThis.stage
+const { RATE, BAR, SONG, STEMS, GAIN, CLICK, bar, tick, plan } = globalThis.stage
 const bars = SONG.flatMap((s) => Array.from({ length: s.bars }, (_, i) => plan(s, i)))
 const len = Math.ceil((bars.length * BAR + 1.5) * RATE), sum = new Float32Array(len)
 const made = new Map()
@@ -32,7 +32,7 @@ const right = STEMS.map((name, k) => {
 })
 const music = sum.reduce((m, s) => Math.max(m, Math.abs(s)), 0), only = sum.slice()
 bars.forEach((p, i) => {
-    if (!p.last) for (let b = 0; b < 4; b++) tick(b === 0).forEach((s, j) => { sum[Math.round((i + b / 4) * BAR * RATE) + j] += s * 0.5 })
+    if (!p.last) for (let b = 0; b < 4; b++) tick(b === 0).forEach((s, j) => { sum[Math.round((i + b / 4) * BAR * RATE) + j] += s * CLICK })
 })
 console.log(`music ${music.toFixed(2)}, with click ${sum.reduce((m, s) => Math.max(m, Math.abs(s)), 0).toFixed(2)}, ${made.size} bars in ${all.toFixed(0)} ms, the slowest ${slowest.toFixed(0)} ms`)
 console.log(`[${right.map((g) => g.toFixed(4)).join(', ')}]`)
