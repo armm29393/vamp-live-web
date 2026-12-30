@@ -31,3 +31,7 @@ Both languages have the same elements in the same order, so change both. Then ru
 ## Made by others
 
 Thai is set in Noto Sans Thai, under the [SIL Open Font License](docs/fonts/OFL.txt).
+
+## Licence
+
+© 2026 ARMM. Like the app, the website is under the [GNU General Public License](LICENSE), version 3 or any later version.
