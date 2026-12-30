@@ -1,0 +1,27 @@
+# The Vamp Live website
+
+This is what [armm29393.github.io/vamp-live-web](https://armm29393.github.io/vamp-live-web/) shows. The app itself, a free player for multitracks on stage, is in [armm29393/vamp-live](https://github.com/armm29393/vamp-live).
+
+There is no build step: what lies in `docs/` is what visitors get. `docs/index.html` is in English and `docs/th/index.html` in Thai.
+
+```sh
+node tools/serve.mjs      # shows the website on your computer
+node tools/check.mjs      # looks it over, in about 20 seconds
+```
+
+Open it through `serve.mjs`, as it has no Thai letters when opened straight from its files.
+
+## Changing it
+
+Both languages have the same elements in the same order, so change both. Then run `check.mjs`. It compares the languages, follows the links, tries fifteen sizes of window and plays the song at the top. It needs Node 22 and Chrome.
+
+| File | What it does |
+| --- | --- |
+| `tools/pictures.sh` | Takes the pictures of the app again, when its screen has changed. The app's repository is expected beside this one |
+| `tools/scene` | The laptop at the side of the stage. `draw.sh` paints it again |
+| `tools/demo.mjs` | Measures the song at the top and draws its waveform. There is no sound file: `docs/stage.js` makes the song |
+| `tools/look.mjs` | Opens a page in a hidden Chrome and takes a picture. The others use it |
+
+## Made by others
+
+Thai is set in Noto Sans Thai, under the [SIL Open Font License](docs/fonts/OFL.txt).

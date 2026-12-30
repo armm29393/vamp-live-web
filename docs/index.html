@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vamp Live: multitracks on stage from a Mac or PC</title>
+<meta name="description" content="A free app for bands that play live with multitracks. Loop a section, skip one or go to the next song, always on the downbeat. Click and guide stay in the band’s ears.">
+<link rel="canonical" href="https://armm29393.github.io/vamp-live-web/">
+<link rel="alternate" hreflang="en" href="https://armm29393.github.io/vamp-live-web/">
+<link rel="alternate" hreflang="th" href="https://armm29393.github.io/vamp-live-web/th/">
+<link rel="alternate" hreflang="x-default" href="https://armm29393.github.io/vamp-live-web/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vamp Live">
+<meta property="og:title" content="Multitracks on stage, from your own computer">
+<meta property="og:description" content="Free for Mac and Windows. Loop a section, skip one or go to the next song, always on the downbeat.">
+<meta property="og:url" content="https://armm29393.github.io/vamp-live-web/">
+<meta property="og:image" content="https://armm29393.github.io/vamp-live-web/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="site.css">
+<script>
+  const on = navigator.userAgent, small = /Android|iPhone|iPad/.test(on) || (/Macintosh/.test(on) && navigator.maxTouchPoints > 1)
+  document.documentElement.className = small ? 'phone' : /Windows/.test(on) ? 'win' : ''
+</script>
+<script src="stage.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#play">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="#play">Vamp Live</a>
+  <nav aria-label="The parts of this page">
+    <a href="#songs">Your songs</a>
+    <a href="#phone">Phones</a>
+    <a href="#facts">Details</a>
+    <a href="#install">Install</a>
+    <a href="#asked">Questions</a>
+  </nav>
+  <div class="side">
+    <a href="th/index.html" hreflang="th" lang="th">ไทย</a>
+    <a href="https://github.com/armm29393/vamp-live">GitHub</a>
+  </div>
+</header>
+
+<main>
+<section id="play" class="hero">
+  <div class="say">
+    <h1><span>Loop the chorus</span> <span>until the band</span> <span>is ready</span></h1>
+    <p>Vamp Live is a free app for Mac and Windows that plays your multitracks on stage. Loop a section, skip one or go to the next song, and it always lands on the downbeat.</p>
+    <div class="get">
+      <button class="go send" type="button" data-done="Link copied">Send the link to my computer</button>
+      <a class="go mac" href="https://github.com/armm29393/vamp-live/releases/latest/download/VampLive-macOS.dmg"><span>Download for </span>Mac</a>
+      <a class="go pc" href="https://github.com/armm29393/vamp-live/releases/latest/download/VampLive-Windows.zip"><span>Download for </span>Windows</a>
+    </div>
+    <p class="note">Trial version for macOS&nbsp;11 and Windows&nbsp;10 or later</p>
+  </div>
+
+  <div class="laptop">
+    <div class="scene" data-look="chorus" aria-hidden="true"><i></i><i></i></div>
+    <div id="stage" class="stage" data-look="chorus" data-ears="band" data-on="false" role="group" aria-label="The app’s stage screen, ready to play">
+      <div class="song"><b>First Light</b><span>124 BPM</span><span>4/4</span><span>Key D</span></div>
+      <div class="big"><span class="now">Chorus 1</span><span class="left soon" role="img">4</span></div>
+      <div class="strip"><div class="beats" aria-hidden="true"></div><button class="next verse" type="button">Verse 2</button></div>
+      <div class="cue"><span class="try">This is the app. Press play, then pick a section</span><span class="guided">The guide in the last bar<span class="guide"></span></span><span class="hall">The audience hears no click and no guide</span></div>
+      <div class="rule" role="group" aria-label="Sections of the song"></div>
+      <div class="desk">
+        <div class="keys">
+          <button class="play" type="button" aria-label="Play"><svg class="tri" viewBox="0 0 34 40" aria-hidden="true"><path d="M2 1.500 33 20 2 38.500z"/></svg><svg class="pause" viewBox="0 0 34 40" aria-hidden="true"><path d="M4 4h9v32H4zM21 4h9v32h-9z"/></svg></button>
+          <button class="back" type="button" aria-label="Back to the start"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 2h3v18H2zM21 2v18L7 11z"/></svg></button>
+          <button class="loop" type="button" aria-label="Loop this section" aria-pressed="false"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M18 19H9a7 7 0 0 1 0-15h16a7 7 0 0 1 2 14.500M25 13l-5 6 6 4"/></svg></button>
+        </div>
+        <div class="mix">
+          <div class="lanes" role="group" aria-label="Mute single tracks">
+            <button class="lane" type="button" aria-pressed="false"><i></i><b>Off</b>Click</button>
+            <button class="lane" type="button" aria-pressed="false"><i></i><b>Off</b>Drums</button>
+            <button class="lane" type="button" aria-pressed="false"><i></i><b>Off</b>Loop</button>
+            <button class="lane" type="button" aria-pressed="false"><i></i><b>Off</b>Bass</button>
+            <button class="lane" type="button" aria-pressed="false"><i></i><b>Off</b>Piano</button>
+            <button class="lane" type="button" aria-pressed="false"><i></i><b>Off</b>EG</button>
+            <button class="lane" type="button" aria-pressed="false"><i></i><b>Off</b>Strings</button>
+          </div>
+          <div class="ears" role="group" aria-label="Whose ears">
+            <button type="button" aria-pressed="true">As the band</button>
+            <button type="button" aria-pressed="false">As the audience</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <noscript><style>.stage { display: none }</style><img class="still" src="img/stage.webp" width="2732" height="1680" alt="Vamp Live’s stage screen: Chorus 1, 7 bars left, Verse 2 comes next"></noscript>
+  </div>
+</section>
+
+<section id="click" class="part">
+  <div class="wrap">
+    <h2>The audience hears music, the band hears the click too</h2>
+    <div class="told">
+      <p>A multitrack song keeps every instrument in a file of its own, called a stem. A band without a keyboard player turns on the keyboard stem and plays along live.</p>
+      <p>To play along, everyone has to be in time with the files. So the app sends a click, and a voice that names the sections, to the band’s headphones. The main speakers get only the music.</p>
+    </div>
+  </div>
+  <figure class="heard">
+    <div class="track band">
+      <h3>In the band’s ears</h3>
+      <svg viewBox="0 0 576 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1 22V78M3 24V76M5 24V76M7 23V77M9 29V71M11 29V71M13 29V71M15 25V75M17 30V70M19 31V69M21 31V69M23 35V65M25 35V65M27 34V66M29 38V62M31 34V66M33 36V64M35 37V63M37 31V69M39 34V66M41 37V63M43 35V65M45 36V64M47 39V61M49 39V61M51 38V62M53 41V59M55 41V59M57 41V59M59 42V58M61 43V57M63 43V57M65 43V57M67 44V56M69 44V56M71 43V57M73 24V76M75 30V70M77 31V69M79 31V69M81 34V66M83 35V65M85 33V67M87 36V64M89 37V63M91 36V64M93 38V62M95 39V61M97 38V62M99 39V61M101 41V59M103 40V60M105 41V59M107 43V57M109 28V72M111 31V69M113 33V67M115 33V67M117 35V65M119 40V60M121 35V65M123 36V64M125 41V59M127 34V66M129 37V63M131 40V60M133 39V61M135 40V60M137 40V60M139 42V58M141 41V59M143 41V59M145 18V82M147 28V72M149 27V73M151 32V68M153 32V68M155 33V67M157 33V67M159 32V68M161 31V69M163 32V68M165 34V66M167 36V64M169 37V63M171 36V64M173 37V63M175 37V63M177 40V60M179 39V61M181 24V76M183 30V70M185 30V70M187 37V63M189 36V64M191 37V63M193 36V64M195 39V61M197 40V60M199 40V60M201 41V59M203 42V58M205 43V57M207 44V56M209 45V55M211 45V55M213 46V54M215 46V54M217 24V76M219 24V76M221 30V70M223 28V72M225 30V70M227 33V67M229 33V67M231 31V69M233 36V64M235 31V69M237 33V67M239 38V62M241 36V64M243 36V64M245 40V60M247 39V61M249 37V63M251 40V60M253 32V68M255 36V64M257 37V63M259 39V61M261 38V62M263 40V60M265 41V59M267 42V58M269 41V59M271 41V59M273 42V58M275 43V57M277 44V56M279 45V55M281 45V55M283 45V55M285 45V55M287 46V54"/><path class="chorus" d="M289 17V83M291 20V80M293 18V82M295 23V77M297 28V72M299 25V75M301 25V75M303 23V77M305 27V73M307 28V72M309 30V70M311 34V66M313 32V68M315 28V72M317 34V66M319 31V69M321 31V69M323 33V67M325 19V81M327 27V73M329 24V76M331 18V82M333 28V72M335 26V74M337 30V70M339 30V70M341 26V74M343 28V72M345 28V72M347 30V70M349 31V69M351 31V69M353 30V70M355 24V76M357 34V66M359 37V63M361 7V93M363 17V83M365 20V80M367 19V81M369 24V76M371 24V76M373 26V74M375 27V73M377 26V74M379 29V71M381 28V72M383 31V69M385 29V71M387 29V71M389 35V65M391 34V66M393 34V66M395 36V64M397 13V87M399 11V89M401 21V79M403 26V74M405 18V82M407 21V79M409 22V78M411 18V82M413 28V72M415 27V73M417 24V76M419 26V74M421 23V77M423 27V73M425 33V67M427 30V70M429 27V73M431 34V66M433 15V85M435 11V89M437 22V78M439 26V74M441 20V80M443 25V75M445 22V78M447 25V75M449 23V77M451 26V74M453 25V75M455 28V72M457 27V73M459 28V72M461 27V73M463 27V73M465 32V68M467 33V67M469 22V78M471 14V86M473 19V81M475 29V71M477 24V76M479 26V74M481 26V74M483 24V76M485 26V74M487 29V71M489 30V70M491 28V72M493 34V66M495 31V69M497 35V65M499 33V67M501 28V72M503 33V67M505 5V95M507 17V83M509 19V81M511 18V82M513 16V84M515 20V80M517 24V76M519 28V72M521 29V71M523 25V75M525 30V70M527 28V72M529 28V72M531 32V68M533 31V69M535 34V66M537 33V67M539 30V70M541 19V81M543 19V81M545 18V82M547 27V73M549 19V81M551 24V76M553 26V74M555 29V71M557 24V76M559 27V73M561 26V74M563 30V70M565 30V70M567 35V65M569 36V64M571 31V69M573 36V64M575 37V63"/></svg>
+      <div class="clicks" aria-hidden="true"><span>Chorus 1</span><span>2</span><span>3</span><span>4</span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="track">
+      <h3>On the main speakers</h3>
+      <svg viewBox="0 0 576 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1 22V78M3 24V76M5 24V76M7 23V77M9 29V71M11 29V71M13 29V71M15 25V75M17 30V70M19 31V69M21 31V69M23 35V65M25 35V65M27 34V66M29 38V62M31 34V66M33 36V64M35 37V63M37 31V69M39 34V66M41 37V63M43 35V65M45 36V64M47 39V61M49 39V61M51 38V62M53 41V59M55 41V59M57 41V59M59 42V58M61 43V57M63 43V57M65 43V57M67 44V56M69 44V56M71 43V57M73 24V76M75 30V70M77 31V69M79 31V69M81 34V66M83 35V65M85 33V67M87 36V64M89 37V63M91 36V64M93 38V62M95 39V61M97 38V62M99 39V61M101 41V59M103 40V60M105 41V59M107 43V57M109 28V72M111 31V69M113 33V67M115 33V67M117 35V65M119 40V60M121 35V65M123 36V64M125 41V59M127 34V66M129 37V63M131 40V60M133 39V61M135 40V60M137 40V60M139 42V58M141 41V59M143 41V59M145 18V82M147 28V72M149 27V73M151 32V68M153 32V68M155 33V67M157 33V67M159 32V68M161 31V69M163 32V68M165 34V66M167 36V64M169 37V63M171 36V64M173 37V63M175 37V63M177 40V60M179 39V61M181 24V76M183 30V70M185 30V70M187 37V63M189 36V64M191 37V63M193 36V64M195 39V61M197 40V60M199 40V60M201 41V59M203 42V58M205 43V57M207 44V56M209 45V55M211 45V55M213 46V54M215 46V54M217 24V76M219 24V76M221 30V70M223 28V72M225 30V70M227 33V67M229 33V67M231 31V69M233 36V64M235 31V69M237 33V67M239 38V62M241 36V64M243 36V64M245 40V60M247 39V61M249 37V63M251 40V60M253 32V68M255 36V64M257 37V63M259 39V61M261 38V62M263 40V60M265 41V59M267 42V58M269 41V59M271 41V59M273 42V58M275 43V57M277 44V56M279 45V55M281 45V55M283 45V55M285 45V55M287 46V54"/><path class="chorus" d="M289 17V83M291 20V80M293 18V82M295 23V77M297 28V72M299 25V75M301 25V75M303 23V77M305 27V73M307 28V72M309 30V70M311 34V66M313 32V68M315 28V72M317 34V66M319 31V69M321 31V69M323 33V67M325 19V81M327 27V73M329 24V76M331 18V82M333 28V72M335 26V74M337 30V70M339 30V70M341 26V74M343 28V72M345 28V72M347 30V70M349 31V69M351 31V69M353 30V70M355 24V76M357 34V66M359 37V63M361 7V93M363 17V83M365 20V80M367 19V81M369 24V76M371 24V76M373 26V74M375 27V73M377 26V74M379 29V71M381 28V72M383 31V69M385 29V71M387 29V71M389 35V65M391 34V66M393 34V66M395 36V64M397 13V87M399 11V89M401 21V79M403 26V74M405 18V82M407 21V79M409 22V78M411 18V82M413 28V72M415 27V73M417 24V76M419 26V74M421 23V77M423 27V73M425 33V67M427 30V70M429 27V73M431 34V66M433 15V85M435 11V89M437 22V78M439 26V74M441 20V80M443 25V75M445 22V78M447 25V75M449 23V77M451 26V74M453 25V75M455 28V72M457 27V73M459 28V72M461 27V73M463 27V73M465 32V68M467 33V67M469 22V78M471 14V86M473 19V81M475 29V71M477 24V76M479 26V74M481 26V74M483 24V76M485 26V74M487 29V71M489 30V70M491 28V72M493 34V66M495 31V69M497 35V65M499 33V67M501 28V72M503 33V67M505 5V95M507 17V83M509 19V81M511 18V82M513 16V84M515 20V80M517 24V76M519 28V72M521 29V71M523 25V75M525 30V70M527 28V72M529 28V72M531 32V68M533 31V69M535 34V66M537 33V67M539 30V70M541 19V81M543 19V81M545 18V82M547 27V73M549 19V81M551 24V76M553 26V74M555 29V71M557 24V76M559 27V73M561 26V74M563 30V70M565 30V70M567 35V65M569 36V64M571 31V69M573 36V64M575 37V63"/></svg>
+    </div>
+    <figcaption>The last bar of a verse, then the chorus in orange. The guide says what comes next in place of “one” and counts on. White lines are the click.</figcaption>
+  </figure>
+  <dl class="wrap rows">
+    <div><dt>A headphone jack is enough</dt><dd>Click and guide go left, music goes right. One splitter cable takes them to the mixer.</dd></div>
+    <div><dt>An audio interface splits it further</dt><dd>Give drums, bass, keys or pads outputs of their own, and let the sound engineer mix them.</dd></div>
+    <div><dt>Pads between songs</dt><dd>They hold a long chord in the key of the song while someone speaks, prays or gets ready for the next one.</dd></div>
+  </dl>
+</section>
+
+<section id="songs" class="part">
+  <div class="wrap">
+    <h2>Drop in a folder, hear it against the click, then import</h2>
+    <p>The app groups files into songs by their names, guesses which one is drums, bass or keys, and finds the tempo, the first bar and the key from the sound. Fix anything it guessed wrong before you import.</p>
+    <div class="import">
+      <figure class="shot"><img src="img/import.webp" width="2304" height="1504" loading="lazy" alt="The import window: 124 BPM, key of D, six stems, each with its instrument and its waveform"></figure>
+      <dl class="kinds">
+        <div><dt>Stems</dt><dd>WAV, AIFF, MP3, M4A, FLAC and OGG, up to 64 files per song.</dd></div>
+        <div><dt>Ableton Live projects</dt><dd>Audio in the Arrangement becomes stems, locators become sections. The project is never changed. Effects and MIDI instruments don’t come along.</dd></div>
+        <div><dt>The Playback app on the same Mac</dt><dd>Songs you bought come over with their sections, key and tempo. Rented songs can’t.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <figure class="band-wide"><img src="img/sections.webp" width="2732" height="756" loading="lazy" alt="Editing sections: the eight bars of Verse 1 between two grips for trimming, with keys to move, split, repeat, merge and delete"></figure>
+  <div class="wrap">
+    <h2>Rearrange a song for this show</h2>
+    <p>Move, repeat, merge or trim sections, or change the key and tempo of the whole song. Your audio files are never touched, and the original sections are one press away.</p>
+  </div>
+</section>
+
+<section id="looks" class="part wrap">
+  <h2>Three layouts for the main screen</h2>
+  <p>The app opens in Stage lights, the one you played at the top of this page, dark or light like your computer. These two can do the same things, and you change it in <span class="k">Settings &gt; Look</span>.</p>
+  <div class="two looks">
+    <figure class="shot"><img src="img/whole.webp" width="2732" height="1680" loading="lazy" alt="Whole song: the waveform of this section and of the whole song, the setlist on the left, the tracks below"><figcaption><strong>Whole song</strong>Every section from start to end</figcaption></figure>
+    <figure class="shot"><img src="img/desk.webp" width="2732" height="1680" loading="lazy" alt="Mixing desk: the covers of the setlist, the waveform in the colours of its sections, and a fader for every track"><figcaption><strong>Mixing desk</strong>Covers and faders in rows</figcaption></figure>
+  </div>
+</section>
+
+<section id="check" class="part wrap two check">
+  <div>
+    <h2>Before you go on, it tells you what you forgot</h2>
+    <p>Is a solo still on? Does the click go to the main speakers? Is the laptop still playing through its own? Is every file there? Anything the app can fix has a button beside it.</p>
+    <p>Then switch to stage mode. Editing is locked, and the section and the bars left are large enough to read from behind the drums. Stopping a song takes a second press, so one slip won’t do it.</p>
+  </div>
+  <figure class="shot"><img src="img/check.webp" width="1184" height="1050" loading="lazy" alt="The check before a show found a solo that was left on, and warns that the click shares its outputs with the music. Both have a button that mends it"></figure>
+</section>
+
+<section id="phone" class="part wrap two phones">
+  <div>
+    <h2>Someone else can run it from a phone</h2>
+    <p>Turn on the remote in the app and scan the QR code. Any phone or iPad on the same Wi-&NoBreak;Fi can take over, with nothing to install.</p>
+    <p>Each one runs either the songs or the mix. If phones aren’t for you, the computer’s keyboard and a MIDI foot pedal do the same.</p>
+  </div>
+  <figure><img src="img/phone-song.webp" width="750" height="1334" loading="lazy" alt="The page that runs the songs: Chorus 1, 6 bars left, and a key for every section"><figcaption><strong>Runs the songs</strong>Tap the section you want next, loop, stop, or go to the next song</figcaption></figure>
+  <figure><img src="img/phone-mix.webp" width="750" height="1334" loading="lazy" alt="The page that runs the mix: a fader and a mute key for every track"><figcaption><strong>Runs the mix</strong>One track or one group at a time. Nothing on this page can stop a song</figcaption></figure>
+</section>
+
+<section id="trouble" class="part wrap">
+  <h2>When something breaks in the middle of a song</h2>
+  <dl class="when">
+    <div><dt>The window freezes or crashes</dt><dd>The song plays on. MIDI pedals and phones still change sections and go to the next song. If the window is gone, the app opens a new one.</dd></div>
+    <div><dt>The audio interface comes unplugged</dt><dd>The song stops and waits at the start of that bar. It never goes on through other speakers by itself, so the audience doesn’t get to hear the click. Plug it back in and press play.</dd></div>
+    <div><dt>Wi-&NoBreak;Fi drops or a phone dies</dt><dd>The computer plays on as if nothing had happened. The phone can take over again when it is back.</dd></div>
+  </dl>
+  <p class="note">All three were simulated on a Mac. Nobody has pulled a real cable in the middle of a show yet, and none of it was tried on Windows.</p>
+</section>
+
+<section id="facts" class="part wrap">
+  <h2>Details for the sound engineer</h2>
+  <dl class="facts">
+    <div><dt>Outputs</dt><dd>Chosen group by group, as many as the interface has</dd></div>
+    <div><dt>MIDI in</dt><dd>Any pedal or key can do anything you assign to it</dd></div>
+    <div><dt>MIDI out</dt><dd>Songs send notes, CCs and program changes to run lights and lyrics with the sections</dd></div>
+    <div><dt>Timecode</dt><dd>SMPTE (LTC) on an audio output of your choice</dd></div>
+    <div><dt>Click</dt><dd>12 sounds, set per song, and a metronome in a window of its own for practice</dd></div>
+    <div><dt>Pads</dt><dd>4 sounds that follow the key of the song</dd></div>
+    <div><dt>Guide</dt><dd>Spoken by the voices your computer has, in 7 languages</dd></div>
+    <div><dt>Colours</dt><dd>14 themes, dark or light like your computer, or as you choose</dd></div>
+    <div><dt>Languages</dt><dd>English and Thai, chosen when it first opens. A single file adds another</dd></div>
+  </dl>
+</section>
+
+<section id="install" class="part wrap">
+  <h2>The first time, your computer will warn you</h2>
+  <p>The app isn’t registered with Apple or Microsoft yet, so the computer can’t tell who made it and asks before it opens. Do this once, and from then on it opens like any other.</p>
+  <div class="install">
+    <div>
+      <h3>Mac</h3>
+      <p>macOS 11 or later, Apple and Intel chips, about 13 MB</p>
+      <a class="go" href="https://github.com/armm29393/vamp-live/releases/latest/download/VampLive-macOS.dmg">Download for Mac</a>
+      <ol>
+        <li><strong>Drag the app to Applications</strong>Open the .dmg file first, then drag Vamp&nbsp;Live over</li>
+        <li><strong>Open it once</strong>macOS will say it can’t. Press “Done”, not “Move to Trash”</li>
+        <li><strong>Press “Open Anyway”</strong>In System Settings &gt; Privacy &amp; Security, all the way down</li>
+        <li><strong>Type your password</strong>and the app opens</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Windows</h3>
+      <p>Windows 10 or 11, 64-bit, about 6 MB</p>
+      <a class="go" href="https://github.com/armm29393/vamp-live/releases/latest/download/VampLive-Windows.zip">Download for Windows</a>
+      <ol>
+        <li><strong>Unpack the .zip</strong>Right-click the file and choose Extract All</li>
+        <li><strong>Open Vamp Live.exe</strong>It is in the folder you just unpacked</li>
+        <li><strong>Press More info</strong>if you see “Windows protected your PC”</li>
+        <li><strong>Press Run anyway</strong>and the app opens</li>
+      </ol>
+      <p class="note">Some antivirus programs delete apps that aren’t registered. If yours does, <a href="https://github.com/armm29393/vamp-live/issues">tell us which one it is</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="asked" class="part wrap">
+  <h2>Before you download</h2>
+  <div class="asked">
+    <div><h3>Is it ready for a real show?</h3><p>This is a trial version. It was tested on a Mac, but not yet on a real Windows computer, with a real MIDI pedal, or with phones on a venue’s Wi-&NoBreak;Fi. Rehearse on the computer you will use, and have a plan B.</p></div>
+    <div><h3>Is it really free?</h3><p>All of it. There is no account and there are no ads, and you can read the code on GitHub.</p></div>
+    <div><h3>Does it come with songs?</h3><p>Only three short ones to practise on, and the one at the top of this page is one of them. They come when the app shows you around, or from <span class="k">Add song</span>. For everything else you use stems of your own.</p></div>
+    <div><h3>Is it hard to learn?</h3><p>When it first opens, the app shows you around in seven short steps on the real screen, with a practice song to try them on. If you know your way, skip it and start with an empty setlist. The tour stays in <span class="k">Settings &gt; General</span>.</p></div>
+    <div><h3>Does it run on an iPad or a phone?</h3><p>The app itself is for Mac and Windows. An iPad or a phone can be the remote.</p></div>
+    <div><h3>How much room does it take?</h3><p>About 55 MB per stem for a song of five minutes, as the app keeps the sound ready to play at once. What no setlist has needed for 30 days is cleared away by itself.</p></div>
+    <div><h3>Does it need the internet?</h3><p>No, and it sends nothing out. Songs, setlists and settings stay on your computer, and the remote only talks within the same Wi-&NoBreak;Fi.</p></div>
+    <div><h3>Where do I report a problem?</h3><p>On the <a href="https://github.com/armm29393/vamp-live/issues">issues page on GitHub</a>. Press “Copy details” in <span class="k">Settings &gt; About</span> and paste them in, so the cause is found sooner.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <nav aria-label="More links">
+      <a href="https://github.com/armm29393/vamp-live">Code on GitHub</a>
+      <a href="https://github.com/armm29393/vamp-live/releases">All releases</a>
+      <a href="https://github.com/armm29393/vamp-live/issues">Report a problem</a>
+      <a href="https://github.com/armm29393/vamp-live/tree/main/app/lang">Help translate</a>
+      <a href="th/index.html" hreflang="th" lang="th">ไทย</a>
+    </nav>
+    <p>Vamp Live has nothing to do with MultiTracks, Ableton, Apple or Microsoft. Their names are trademarks of their owners. Thai is set in Noto Sans Thai, used under the <a href="fonts/OFL.txt">SIL Open Font License</a></p>
+  </div>
+</footer>
+
+<button class="mini" type="button" data-look="chorus" hidden><i></i><span></span><b>Stop</b></button>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vamp Live: เล่นมัลติแทร็กบนเวทีจาก Mac และ Windows</title>
+<meta name="description" content="โปรแกรมฟรีสำหรับวงที่เล่นสดกับมัลติแทร็ก วนท่อน ข้ามท่อน และเปลี่ยนเพลงให้ลงต้นห้องพอดี คลิกกับไกด์ดังแค่ในหูวง">
+<link rel="canonical" href="https://armm29393.github.io/vamp-live-web/th/">
+<link rel="alternate" hreflang="en" href="https://armm29393.github.io/vamp-live-web/">
+<link rel="alternate" hreflang="th" href="https://armm29393.github.io/vamp-live-web/th/">
+<link rel="alternate" hreflang="x-default" href="https://armm29393.github.io/vamp-live-web/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vamp Live">
+<meta property="og:title" content="เล่นมัลติแทร็กบนเวที จากคอมที่มีอยู่แล้ว">
+<meta property="og:description" content="โปรแกรมฟรีสำหรับ Mac และ Windows วนท่อน ข้ามท่อน เปลี่ยนเพลง ลงต้นห้องพอดี">
+<meta property="og:url" content="https://armm29393.github.io/vamp-live-web/th/">
+<meta property="og:image" content="https://armm29393.github.io/vamp-live-web/img/share-th.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="th_TH">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="preload" href="../fonts/thai.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<script>
+  const on = navigator.userAgent, small = /Android|iPhone|iPad/.test(on) || (/Macintosh/.test(on) && navigator.maxTouchPoints > 1)
+  document.documentElement.className = small ? 'phone' : /Windows/.test(on) ? 'win' : ''
+</script>
+<script src="../stage.js" defer></script>
+<script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#play">ข้ามไปที่เนื้อหา</a>
+<header class="top">
+  <a class="brand" href="#play">Vamp Live</a>
+  <nav aria-label="ส่วนต่าง ๆ ของหน้านี้">
+    <a href="#songs">เตรียมเพลง</a>
+    <a href="#phone">มือถือ</a>
+    <a href="#facts">รายละเอียด</a>
+    <a href="#install">ติดตั้ง</a>
+    <a href="#asked">ถามบ่อย</a>
+  </nav>
+  <div class="side">
+    <a href="../index.html" hreflang="en" lang="en">English</a>
+    <a href="https://github.com/armm29393/vamp-live">GitHub</a>
+  </div>
+</header>
+
+<main>
+<section id="play" class="hero">
+  <div class="say">
+    <h1><span>วนท่อนฮุคไว้</span> <span>จนกว่าวงจะพร้อม</span></h1>
+    <p>Vamp Live เป็นโปรแกรมฟรีไว้<span class="k">เล่นมัลติแทร็ก</span>บนเวที <span class="k">ใช้ได้ทั้ง Mac และ Windows</span> จะวนท่อน <span class="k">ข้ามท่อน</span> หรือไปเพลงถัดไป <span class="k">ก็ลงต้นห้องพอดีทุกครั้ง</span></p>
+    <div class="get">
+      <button class="go send" type="button" data-done="คัดลอกลิงก์แล้ว">ส่งลิงก์ไว้เปิดในคอม</button>
+      <a class="go mac" href="https://github.com/armm29393/vamp-live/releases/latest/download/VampLive-macOS.dmg"><span>ดาวน์โหลดสำหรับ </span>Mac</a>
+      <a class="go pc" href="https://github.com/armm29393/vamp-live/releases/latest/download/VampLive-Windows.zip"><span>ดาวน์โหลดสำหรับ </span>Windows</a>
+    </div>
+    <p class="note">รุ่นทดลองสำหรับ macOS&nbsp;11 และ Windows&nbsp;10 ขึ้นไป</p>
+  </div>
+
+  <div class="laptop">
+    <div class="scene" data-look="chorus" aria-hidden="true"><i></i><i></i></div>
+    <div id="stage" class="stage" data-look="chorus" data-ears="band" data-on="false" role="group" aria-label="จอเวทีของแอป กดเล่นได้">
+      <div class="song"><b>First Light</b><span>124 BPM</span><span>4/4</span><span>คีย์ D</span></div>
+      <div class="big"><span class="now">Chorus 1</span><span class="left soon" role="img">4</span></div>
+      <div class="strip"><div class="beats" aria-hidden="true"></div><button class="next verse" type="button">Verse 2</button></div>
+      <div class="cue"><span class="try">จอนี้กดเล่นได้จริง กดเล่นแล้วเลือกท่อนได้เลย</span><span class="guided">เสียงไกด์ในห้องสุดท้าย<span class="guide"></span></span><span class="hall">คนดูไม่ได้ยินคลิกกับไกด์</span></div>
+      <div class="rule" role="group" aria-label="ท่อนของเพลง"></div>
+      <div class="desk">
+        <div class="keys">
+          <button class="play" type="button" aria-label="เล่น"><svg class="tri" viewBox="0 0 34 40" aria-hidden="true"><path d="M2 1.500 33 20 2 38.500z"/></svg><svg class="pause" viewBox="0 0 34 40" aria-hidden="true"><path d="M4 4h9v32H4zM21 4h9v32h-9z"/></svg></button>
+          <button class="back" type="button" aria-label="กลับต้นเพลง"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 2h3v18H2zM21 2v18L7 11z"/></svg></button>
+          <button class="loop" type="button" aria-label="วนท่อนนี้" aria-pressed="false"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M18 19H9a7 7 0 0 1 0-15h16a7 7 0 0 1 2 14.500M25 13l-5 6 6 4"/></svg></button>
+        </div>
+        <div class="mix">
+          <div class="lanes" role="group" aria-label="ปิดเสียงที&NoBreak;ละแทร็ก">
+            <button class="lane" type="button" aria-pressed="false"><i></i><b>ปิด</b>Click</button>
+            <button class="lane" type="button" aria-pressed="false"><i></i><b>ปิด</b>Drums</button>
+            <button class="lane" type="button" aria-pressed="false"><i></i><b>ปิด</b>Loop</button>
+            <button class="lane" type="button" aria-pressed="false"><i></i><b>ปิด</b>Bass</button>
+            <button class="lane" type="button" aria-pressed="false"><i></i><b>ปิด</b>Piano</button>
+            <button class="lane" type="button" aria-pressed="false"><i></i><b>ปิด</b>EG</button>
+            <button class="lane" type="button" aria-pressed="false"><i></i><b>ปิด</b>Strings</button>
+          </div>
+          <div class="ears" role="group" aria-label="ฟังเสียงแบบไหน">
+            <button type="button" aria-pressed="true">ฟังแบบวง</button>
+            <button type="button" aria-pressed="false">ฟังแบบคนดู</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <noscript><style>.stage { display: none }</style><img class="still" src="../img/stage-th.webp" width="2732" height="1680" alt="จอเวทีของ Vamp Live บอกว่าตอนนี้อยู่ Chorus 1 เหลืออีก 7 ห้อง และท่อนต่อไปคือ Verse 2"></noscript>
+  </div>
+</section>
+
+<section id="click" class="part">
+  <div class="wrap">
+    <h2><span>คนดูได้ยินดนตรี</span> <span>วงได้ยินคลิกด้วย</span></h2>
+    <div class="told">
+      <p><span class="k">เพลงมัลติแทร็ก</span>แยกเครื่องดนตรีไว้คนละไฟล์ เรียกว่า stem <span class="k">วงที่ไม่มีมือคีย์บอร์ด</span>ก็เปิด stem คีย์บอร์ด แล้วเล่นสดไปด้วยกัน</p>
+      <p>จะเล่นด้วยกันได้ ทุกคนต้องอยู่จังหวะเดียวกับไฟล์ แอปเลยส่งคลิกกับเสียงไกด์บอกท่อนเข้าหูฟังของวง ส่วนลำโพงใหญ่ได้แต่ดนตรี</p>
+    </div>
+  </div>
+  <figure class="heard">
+    <div class="track band">
+      <h3>ในหูวง</h3>
+      <svg viewBox="0 0 576 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1 22V78M3 24V76M5 24V76M7 23V77M9 29V71M11 29V71M13 29V71M15 25V75M17 30V70M19 31V69M21 31V69M23 35V65M25 35V65M27 34V66M29 38V62M31 34V66M33 36V64M35 37V63M37 31V69M39 34V66M41 37V63M43 35V65M45 36V64M47 39V61M49 39V61M51 38V62M53 41V59M55 41V59M57 41V59M59 42V58M61 43V57M63 43V57M65 43V57M67 44V56M69 44V56M71 43V57M73 24V76M75 30V70M77 31V69M79 31V69M81 34V66M83 35V65M85 33V67M87 36V64M89 37V63M91 36V64M93 38V62M95 39V61M97 38V62M99 39V61M101 41V59M103 40V60M105 41V59M107 43V57M109 28V72M111 31V69M113 33V67M115 33V67M117 35V65M119 40V60M121 35V65M123 36V64M125 41V59M127 34V66M129 37V63M131 40V60M133 39V61M135 40V60M137 40V60M139 42V58M141 41V59M143 41V59M145 18V82M147 28V72M149 27V73M151 32V68M153 32V68M155 33V67M157 33V67M159 32V68M161 31V69M163 32V68M165 34V66M167 36V64M169 37V63M171 36V64M173 37V63M175 37V63M177 40V60M179 39V61M181 24V76M183 30V70M185 30V70M187 37V63M189 36V64M191 37V63M193 36V64M195 39V61M197 40V60M199 40V60M201 41V59M203 42V58M205 43V57M207 44V56M209 45V55M211 45V55M213 46V54M215 46V54M217 24V76M219 24V76M221 30V70M223 28V72M225 30V70M227 33V67M229 33V67M231 31V69M233 36V64M235 31V69M237 33V67M239 38V62M241 36V64M243 36V64M245 40V60M247 39V61M249 37V63M251 40V60M253 32V68M255 36V64M257 37V63M259 39V61M261 38V62M263 40V60M265 41V59M267 42V58M269 41V59M271 41V59M273 42V58M275 43V57M277 44V56M279 45V55M281 45V55M283 45V55M285 45V55M287 46V54"/><path class="chorus" d="M289 17V83M291 20V80M293 18V82M295 23V77M297 28V72M299 25V75M301 25V75M303 23V77M305 27V73M307 28V72M309 30V70M311 34V66M313 32V68M315 28V72M317 34V66M319 31V69M321 31V69M323 33V67M325 19V81M327 27V73M329 24V76M331 18V82M333 28V72M335 26V74M337 30V70M339 30V70M341 26V74M343 28V72M345 28V72M347 30V70M349 31V69M351 31V69M353 30V70M355 24V76M357 34V66M359 37V63M361 7V93M363 17V83M365 20V80M367 19V81M369 24V76M371 24V76M373 26V74M375 27V73M377 26V74M379 29V71M381 28V72M383 31V69M385 29V71M387 29V71M389 35V65M391 34V66M393 34V66M395 36V64M397 13V87M399 11V89M401 21V79M403 26V74M405 18V82M407 21V79M409 22V78M411 18V82M413 28V72M415 27V73M417 24V76M419 26V74M421 23V77M423 27V73M425 33V67M427 30V70M429 27V73M431 34V66M433 15V85M435 11V89M437 22V78M439 26V74M441 20V80M443 25V75M445 22V78M447 25V75M449 23V77M451 26V74M453 25V75M455 28V72M457 27V73M459 28V72M461 27V73M463 27V73M465 32V68M467 33V67M469 22V78M471 14V86M473 19V81M475 29V71M477 24V76M479 26V74M481 26V74M483 24V76M485 26V74M487 29V71M489 30V70M491 28V72M493 34V66M495 31V69M497 35V65M499 33V67M501 28V72M503 33V67M505 5V95M507 17V83M509 19V81M511 18V82M513 16V84M515 20V80M517 24V76M519 28V72M521 29V71M523 25V75M525 30V70M527 28V72M529 28V72M531 32V68M533 31V69M535 34V66M537 33V67M539 30V70M541 19V81M543 19V81M545 18V82M547 27V73M549 19V81M551 24V76M553 26V74M555 29V71M557 24V76M559 27V73M561 26V74M563 30V70M565 30V70M567 35V65M569 36V64M571 31V69M573 36V64M575 37V63"/></svg>
+      <div class="clicks" aria-hidden="true"><span>Chorus 1</span><span>2</span><span>3</span><span>4</span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="track">
+      <h3>ที่ลำโพงใหญ่</h3>
+      <svg viewBox="0 0 576 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1 22V78M3 24V76M5 24V76M7 23V77M9 29V71M11 29V71M13 29V71M15 25V75M17 30V70M19 31V69M21 31V69M23 35V65M25 35V65M27 34V66M29 38V62M31 34V66M33 36V64M35 37V63M37 31V69M39 34V66M41 37V63M43 35V65M45 36V64M47 39V61M49 39V61M51 38V62M53 41V59M55 41V59M57 41V59M59 42V58M61 43V57M63 43V57M65 43V57M67 44V56M69 44V56M71 43V57M73 24V76M75 30V70M77 31V69M79 31V69M81 34V66M83 35V65M85 33V67M87 36V64M89 37V63M91 36V64M93 38V62M95 39V61M97 38V62M99 39V61M101 41V59M103 40V60M105 41V59M107 43V57M109 28V72M111 31V69M113 33V67M115 33V67M117 35V65M119 40V60M121 35V65M123 36V64M125 41V59M127 34V66M129 37V63M131 40V60M133 39V61M135 40V60M137 40V60M139 42V58M141 41V59M143 41V59M145 18V82M147 28V72M149 27V73M151 32V68M153 32V68M155 33V67M157 33V67M159 32V68M161 31V69M163 32V68M165 34V66M167 36V64M169 37V63M171 36V64M173 37V63M175 37V63M177 40V60M179 39V61M181 24V76M183 30V70M185 30V70M187 37V63M189 36V64M191 37V63M193 36V64M195 39V61M197 40V60M199 40V60M201 41V59M203 42V58M205 43V57M207 44V56M209 45V55M211 45V55M213 46V54M215 46V54M217 24V76M219 24V76M221 30V70M223 28V72M225 30V70M227 33V67M229 33V67M231 31V69M233 36V64M235 31V69M237 33V67M239 38V62M241 36V64M243 36V64M245 40V60M247 39V61M249 37V63M251 40V60M253 32V68M255 36V64M257 37V63M259 39V61M261 38V62M263 40V60M265 41V59M267 42V58M269 41V59M271 41V59M273 42V58M275 43V57M277 44V56M279 45V55M281 45V55M283 45V55M285 45V55M287 46V54"/><path class="chorus" d="M289 17V83M291 20V80M293 18V82M295 23V77M297 28V72M299 25V75M301 25V75M303 23V77M305 27V73M307 28V72M309 30V70M311 34V66M313 32V68M315 28V72M317 34V66M319 31V69M321 31V69M323 33V67M325 19V81M327 27V73M329 24V76M331 18V82M333 28V72M335 26V74M337 30V70M339 30V70M341 26V74M343 28V72M345 28V72M347 30V70M349 31V69M351 31V69M353 30V70M355 24V76M357 34V66M359 37V63M361 7V93M363 17V83M365 20V80M367 19V81M369 24V76M371 24V76M373 26V74M375 27V73M377 26V74M379 29V71M381 28V72M383 31V69M385 29V71M387 29V71M389 35V65M391 34V66M393 34V66M395 36V64M397 13V87M399 11V89M401 21V79M403 26V74M405 18V82M407 21V79M409 22V78M411 18V82M413 28V72M415 27V73M417 24V76M419 26V74M421 23V77M423 27V73M425 33V67M427 30V70M429 27V73M431 34V66M433 15V85M435 11V89M437 22V78M439 26V74M441 20V80M443 25V75M445 22V78M447 25V75M449 23V77M451 26V74M453 25V75M455 28V72M457 27V73M459 28V72M461 27V73M463 27V73M465 32V68M467 33V67M469 22V78M471 14V86M473 19V81M475 29V71M477 24V76M479 26V74M481 26V74M483 24V76M485 26V74M487 29V71M489 30V70M491 28V72M493 34V66M495 31V69M497 35V65M499 33V67M501 28V72M503 33V67M505 5V95M507 17V83M509 19V81M511 18V82M513 16V84M515 20V80M517 24V76M519 28V72M521 29V71M523 25V75M525 30V70M527 28V72M529 28V72M531 32V68M533 31V69M535 34V66M537 33V67M539 30V70M541 19V81M543 19V81M545 18V82M547 27V73M549 19V81M551 24V76M553 26V74M555 29V71M557 24V76M559 27V73M561 26V74M563 30V70M565 30V70M567 35V65M569 36V64M571 31V69M573 36V64M575 37V63"/></svg>
+    </div>
+    <figcaption>ห้องสุดท้ายของ Verse แล้วเข้า Chorus ที่เป็นสีส้ม ไกด์พูดชื่อท่อนถัดไปแทนเลข 1 แล้วนับต่อ เส้นขาวคือคลิก</figcaption>
+  </figure>
+  <dl class="wrap rows">
+    <div><dt>มีแค่ช่องหูฟังก็เล่นได้</dt><dd>คลิกกับไกด์ออกซ้าย ดนตรีออกขวา ใช้สายแยกซ้ายขวาเส้นเดียว<span class="k">เข้ามิกเซอร์</span></dd></div>
+    <div><dt>มีออดิโอ<span class="k">อินเทอร์เฟซ</span>ก็แยกได้อีก</dt><dd>เลือกช่องออกของกลอง เบส คีย์บอร์ด หรือแพดได้ที&NoBreak;ละกลุ่ม แล้วให้คนคุมเสียงผสมเอง</dd></div>
+    <div><dt>ช่วงพูดไม่เงียบเกินไป</dt><dd>เปิดแพดเสียงยาวตามคีย์เพลงคลอไว้ ตอนอธิษฐาน พูดคุย หรือรอขึ้นเพลงใหม่</dd></div>
+  </dl>
+</section>
+
+<section id="songs" class="part">
+  <div class="wrap">
+    <h2><span>ลากโฟลเดอร์เพลงมาวาง</span> <span>ฟังเทียบกับคลิก</span> <span>แล้วค่อยนำเข้า</span></h2>
+    <p>แอปจัดไฟล์เป็นเพลงให้จากชื่อ เดาว่าอันไหนกลอง เบส หรือคีย์บอร์ด แล้วหาเทมโป จุดเริ่มห้องแรก กับคีย์จากเสียง ตรงไหนเดาผิดก็แก้ก่อนกดนำเข้าได้เลย</p>
+    <div class="import">
+      <figure class="shot"><img src="../img/import-th.webp" width="2304" height="1504" loading="lazy" alt="หน้าต่างนำเข้า บอกว่าเพลงนี้ 124 BPM คีย์ D มี 6 stem แต่ละแถวมีชนิดเครื่องดนตรีกับคลื่นเสียง"></figure>
+      <dl class="kinds">
+        <div><dt>ไฟล์ stem</dt><dd>WAV, AIFF, MP3, M4A, FLAC และ OGG <span class="k">เพลงละไม่เกิน 64 ไฟล์</span></dd></div>
+        <div><dt><span class="k">โปรเจกต์ Ableton Live</span></dt><dd>เสียงใน Arrangement กลายเป็น stem ส่วน locator กลายเป็นท่อน <span class="k">ตัวโปรเจกต์ไม่ถูกแก้</span> เอฟเฟกต์กับเครื่องดนตรี MIDI <span class="k">ไม่ตามมาด้วย</span></dd></div>
+        <div><dt>แอป Playback ใน Mac เครื่องเดียวกัน</dt><dd>เพลงที่ซื้อไว้มาพร้อมท่อน คีย์ และเทมโปเดิม <span class="k">เพลงที่เช่าอยู่เอามาไม่ได้</span></dd></div>
+      </dl>
+    </div>
+  </div>
+  <figure class="band-wide"><img src="../img/sections-th.webp" width="2732" height="756" loading="lazy" alt="ตอนจัดท่อน เห็นคลื่นเสียงของ Verse 1 แปดห้อง มีที่จับสองข้างไว้ตัดหัวตัดท้าย และปุ่มย้าย แบ่ง ทำซ้ำ รวม ลบ"></figure>
+  <div class="wrap">
+    <h2><span>จัดท่อนใหม่</span><span>ให้พอดีกับงาน</span></h2>
+    <p>ย้าย ทำซ้ำ รวม หรือตัดหัวตัดท้ายท่อน เปลี่ยนคีย์กับเทมโปทั้งเพลงก็ได้ ไฟล์เสียงต้นฉบับไม่ถูกแตะ จะคืนท่อนเดิมเมื่อไรก็ได้</p>
+  </div>
+</section>
+
+<section id="looks" class="part wrap">
+  <h2><span>หน้าจอหลัก</span><span>เลือกได้ 3 แบบ</span></h2>
+  <p>เปิดแอปครั้งแรกจะเจอแบบไฟเวที จอเดียวกับที่คุณกดเล่นข้างบน พื้นมืดหรือสว่างตามที่ตั้งไว้ในเครื่อง อีกสองแบบนี้สั่งงานได้ครบเหมือนกัน สลับไปมาได้ใน <span class="k">ตั้งค่า &gt; หน้าตา</span></p>
+  <div class="two looks">
+    <figure class="shot"><img src="../img/whole-th.webp" width="2732" height="1678" loading="lazy" alt="หน้าจอแบบทั้งเพลง มีคลื่นเสียงของท่อนนี้กับทั้งเพลง รายชื่อเพลงอยู่ทางซ้าย แทร็กอยู่ด้านล่าง"><figcaption><strong>ทั้งเพลง</strong>เห็นทุกท่อนตั้งแต่ต้นจนจบ</figcaption></figure>
+    <figure class="shot"><img src="../img/desk-th.webp" width="2732" height="1680" loading="lazy" alt="หน้าจอแบบบอร์ดมิกซ์ มีปกเพลงในเซ็ตลิสต์ คลื่นเสียงแบ่งสีตามท่อน และเฟดเดอร์ของทุกแทร็ก"><figcaption><strong>บอร์ดมิกซ์</strong>เฟดเดอร์กับปกเพลงเรียงเป็นแถว</figcaption></figure>
+  </div>
+</section>
+
+<section id="check" class="part wrap two check">
+  <div>
+    <h2><span>ก่อนขึ้นเวที</span> <span>แอปบอกว่าลืมอะไรไว้</span></h2>
+    <p>เปิดโซโล่ค้างไว้หรือเปล่า คลิกหลุดไปลำโพงใหญ่ไหม เสียงยังออกลำโพงในคอมอยู่หรือเปล่า ไฟล์ครบทุกเพลงหรือยัง เรื่องที่แอปแก้ให้ได้<span class="k">จะมีปุ่มอยู่ข้าง ๆ</span></p>
+    <p>ครบแล้วเข้าโหมดขึ้นเวที แอปล็อกการแก้ไขทั้งหมด ชื่อท่อนกับจำนวนห้องที่เหลือตัวใหญ่พอให้อ่านจากหลังกลอง ถ้าเผลอกดหยุดกลางเพลง ต้องกดซ้ำอีกทีถึงจะหยุดจริง</p>
+  </div>
+  <figure class="shot"><img src="../img/check-th.webp" width="1184" height="1022" loading="lazy" alt="หน้าต่างเช็กก่อนขึ้นเวที บอกว่าต้องแก้หนึ่งเรื่อง คือเปิดโซโล่ค้างไว้ และเตือนว่าคลิกออกช่องเดียวกับดนตรี ทั้งสองเรื่องมีปุ่มแก้"></figure>
+</section>
+
+<section id="phone" class="part wrap two phones">
+  <div>
+    <h2><span>มือไม่ว่าง</span> <span>ก็ให้คนอื่นคุมจากมือถือ</span></h2>
+    <p>เปิดรีโมตในแอปแล้วสแกน QR มือถือหรือ iPad ที่ต่อ Wi-&NoBreak;Fi วงเดียวกันคุมได้ทันที ไม่ต้องลงแอปเพิ่ม</p>
+    <p>แต่ละเครื่องเลือกได้ว่าจะคุมเพลงหรือคุมเสียง ใครไม่ถนัดมือถือก็ใช้คีย์บอร์ดคอมหรือแป้นเหยียบ MIDI สั่งแทนได้</p>
+  </div>
+  <figure><img src="../img/phone-song-th.webp" width="750" height="1334" loading="lazy" alt="หน้าคุมเพลงบนมือถือ มีชื่อท่อน Chorus 1 เหลือ 6 ห้อง และปุ่มทุกท่อนของเพลง"><figcaption><strong>คนคุมเพลง</strong>แตะท่อนที่อยากไปต่อ วน หยุด หรือไปเพลงถัดไป</figcaption></figure>
+  <figure><img src="../img/phone-mix-th.webp" width="750" height="1334" loading="lazy" alt="หน้าคุมเสียงบนมือถือ มีเฟดเดอร์กับปุ่ม Mute ของทุกแทร็ก"><figcaption><strong>คนคุมเสียง</strong>ปรับที&NoBreak;ละแทร็กหรือที&NoBreak;ละกลุ่ม หน้านี้ไม่มีปุ่มที่<span class="k">ทำให้เพลงหยุด</span></figcaption></figure>
+</section>
+
+<section id="trouble" class="part wrap">
+  <h2>ถ้ามีอะไรพังกลางเพลง</h2>
+  <dl class="when">
+    <div><dt>หน้าต่างแอปค้างหรือพัง</dt><dd>เพลงเล่นต่อ แป้น MIDI กับมือถือยังสั่งเปลี่ยนท่อนและไปเพลงถัดไปได้ ถ้าหน้าต่างหายไป แอปจะเปิดหน้าต่างใหม่ให้เอง</dd></div>
+    <div><dt>สายออดิโอ<span class="k">อินเทอร์เฟซ</span>หลุด</dt><dd>เพลงหยุดรอที่ต้นห้องนั้น แอปไม่ย้ายไปเล่นออกลำโพงอื่นเอง คลิกจึงไม่หลุดออกไปให้คนดูได้ยิน เสียบกลับแล้วกดเล่นต่อได้เลย</dd></div>
+    <div><dt>Wi-&NoBreak;Fi หลุดหรือมือถือแบตหมด</dt><dd>คอมเล่นต่อเหมือนไม่มีอะไรเกิดขึ้น มือถือกลับมาเมื่อไรก็คุมต่อได้</dd></div>
+  </dl>
+  <p class="note">ทั้งสามเรื่องนี้จำลองบน Mac แล้ว ยังไม่ได้ลองดึงสายจริงกลางงาน และยังไม่ได้ลองบน Windows</p>
+</section>
+
+<section id="facts" class="part wrap">
+  <h2><span>รายละเอียด</span><span>สำหรับคนคุมเสียง</span></h2>
+  <dl class="facts">
+    <div><dt>เสียงออก</dt><dd>เลือกช่องออกได้ที&NoBreak;ละกลุ่มเสียง เท่าที่ออดิโอ<span class="k">อินเทอร์เฟซ</span>มี</dd></div>
+    <div><dt>MIDI เข้า</dt><dd>ตั้งแป้นหรือปุ่มไหนให้สั่งอะไรก็ได้</dd></div>
+    <div><dt>MIDI ออก</dt><dd>ให้เพลงส่งโน้ต CC หรือ program change ไปคุมไฟและเนื้อเพลงตามท่อน</dd></div>
+    <div><dt>Timecode</dt><dd>ส่ง SMPTE (LTC) ออกช่องเสียงที่เลือก</dd></div>
+    <div><dt>คลิก</dt><dd>12 เสียง ตั้งแยกได้ทุกเพลง มีเมโทรนอมในหน้าต่างของตัวเองไว้ซ้อม</dd></div>
+    <div><dt>แพด</dt><dd>4 เสียง เปลี่ยนคีย์ตามเพลงให้เอง</dd></div>
+    <div><dt>ไกด์</dt><dd>ใช้เสียงพูดที่มีในเครื่อง เลือกได้ 7 ภาษา รวมภาษาไทย</dd></div>
+    <div><dt>สีหน้าจอ</dt><dd>14 ธีม มืดหรือสว่างตามเครื่อง หรือเลือกเองก็ได้</dd></div>
+    <div><dt>ภาษาในแอป</dt><dd>อังกฤษกับไทย เลือกได้ตั้งแต่เปิดครั้งแรก เพิ่มภาษาอื่นได้ด้วยไฟล์เดียว</dd></div>
+  </dl>
+</section>
+
+<section id="install" class="part wrap">
+  <h2><span>ติดตั้งครั้งแรก</span> <span>เครื่องจะเตือนก่อน</span></h2>
+  <p>แอปยังไม่ได้ลงทะเบียนกับ Apple และ Microsoft เครื่องเลยไม่รู้ว่าใครทำและถามก่อนเปิด <span class="k">ทำตามนี้ครั้งเดียว</span> ครั้งต่อไปเปิดได้ตามปกติ</p>
+  <div class="install">
+    <div>
+      <h3>Mac</h3>
+      <p>macOS 11 ขึ้นไป ทั้งชิป Apple และ Intel <span class="k">ขนาดไฟล์ราว 13 MB</span></p>
+      <a class="go" href="https://github.com/armm29393/vamp-live/releases/latest/download/VampLive-macOS.dmg">ดาวน์โหลดสำหรับ Mac</a>
+      <ol>
+        <li><strong>ลากแอปไปที่ Applications</strong>เปิดไฟล์ .dmg ก่อน แล้วลากไอคอน Vamp&nbsp;Live ไปใส่</li>
+        <li><strong>เปิดแอปหนึ่งครั้ง</strong>macOS จะบอกว่าเปิดไม่ได้ กด “เสร็จสิ้น” (Done) อย่าย้ายแอปไปถังขยะ</li>
+        <li><strong>กด “ยืนยันจะเปิด” (Open Anyway)</strong>อยู่ใน การตั้งค่าระบบ &gt; ความเป็นส่วนตัวและความปลอดภัย เลื่อนลงไปล่างสุด</li>
+        <li><strong>ใส่รหัสผ่านของเครื่อง</strong>แล้วแอปจะเปิดขึ้นมา</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Windows</h3>
+      <p>Windows 10 หรือ 11 แบบ 64 บิต <span class="k">ขนาดไฟล์ราว 6 MB</span></p>
+      <a class="go" href="https://github.com/armm29393/vamp-live/releases/latest/download/VampLive-Windows.zip">ดาวน์โหลดสำหรับ Windows</a>
+      <ol>
+        <li><strong>แตกไฟล์ .zip</strong>คลิกขวาที่ไฟล์ แล้วเลือก Extract All</li>
+        <li><strong>เปิด Vamp Live.exe</strong>อยู่ในโฟลเดอร์ที่แตกออกมา</li>
+        <li><strong>กด More info</strong>ถ้าขึ้นหน้าต่าง Windows protected your PC</li>
+        <li><strong>กด Run anyway</strong>แล้วแอปจะเปิดขึ้นมา</li>
+      </ol>
+      <p class="note">โปรแกรมป้องกันไวรัสบางตัวลบแอปที่ยังไม่ได้ลงทะเบียนทิ้ง ถ้าเจอแบบนี้ <a href="https://github.com/armm29393/vamp-live/issues">บอกเราว่าใช้ตัวไหนอยู่</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="asked" class="part wrap">
+  <h2>คำถามก่อนโหลด</h2>
+  <div class="asked">
+    <div><h3>เอาไปใช้งานจริงได้เลยไหม</h3><p>ตอนนี้เป็นรุ่นทดลอง ทดสอบบน Mac แล้ว แต่ยังไม่ได้ลองกับคอม Windows จริง แป้นเหยียบ MIDI จริง และมือถือผ่าน Wi-&NoBreak;Fi ของสถานที่จัดงาน ซ้อมด้วยเครื่องที่จะใช้จริงก่อน แล้วเตรียมแผนสำรองไว้ด้วย</p></div>
+    <div><h3>ฟรีจริงหรือเปล่า</h3><p>ฟรีทั้งหมด ไม่ต้องมีบัญชี ไม่มีโฆษณา และเข้าไปอ่านโค้ดได้ใน GitHub</p></div>
+    <div><h3>มีเพลงมาให้ไหม</h3><p>มีเพลงฝึกสั้น ๆ 3 เพลงไว้ลองกด เพลงที่คุณเพิ่งเล่นข้างบนก็คือหนึ่งในนั้น แอปใส่ให้ตอนสอนวิธีใช้ หรือจะกดเองที่ปุ่ม <span class="k">เพิ่มเพลง</span> ก็ได้ นอกจากนี้ใช้ stem ของคุณเอง</p></div>
+    <div><h3>ใช้ยากไหม</h3><p>เปิดครั้งแรกแอปจะสอนวิธีใช้ให้ 7 ขั้นสั้น ๆ บนหน้าจอจริง ลองกดตามกับเพลงฝึกได้เลย ถ้าใช้เป็นแล้วก็ข้ามไปเริ่มจาก<span class="k">เซ็ตลิสต์</span>เปล่าได้เลย อยากดูอีกเมื่อไรเปิดได้ใน <span class="k">ตั้งค่า &gt; ทั่วไป</span></p></div>
+    <div><h3>ใช้บน iPad หรือมือถือได้ไหม</h3><p>ตัวแอปมีเฉพาะ Mac กับ Windows ส่วน iPad กับมือถือใช้เป็นรีโมตได้</p></div>
+    <div><h3>กินพื้นที่เครื่องแค่ไหน</h3><p>เพลง 5 นาทีใช้ราว 55 MB ต่อหนึ่ง stem เพราะแอปเตรียมเสียงไว้ให้พร้อมเล่นทันที เสียงที่ไม่มี<span class="k">เซ็ตลิสต์</span>ไหนใช้ครบ 30 วัน แอปลบออกให้เอง</p></div>
+    <div><h3>ต้องต่อเน็ตไหม</h3><p>ไม่ต้อง และแอปไม่ส่งอะไรออกไปเลย เพลง <span class="k">เซ็ตลิสต์</span> และการตั้งค่าอยู่ในเครื่องคุณ รีโมตก็คุยกันแค่ใน Wi-&NoBreak;Fi วงเดียวกัน</p></div>
+    <div><h3>เจอปัญหาแจ้งที่ไหน</h3><p>แจ้งได้ที่ <a href="https://github.com/armm29393/vamp-live/issues">หน้า Issues ใน GitHub</a> กด <span class="k">“คัดลอกรายละเอียด”</span> ใน <span class="k">ตั้งค่า &gt; เกี่ยวกับแอป</span> แล้วแปะมาด้วย จะหาสาเหตุได้เร็วขึ้น</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <nav aria-label="ลิงก์ท้ายหน้า">
+      <a href="https://github.com/armm29393/vamp-live">โค้ดใน GitHub</a>
+      <a href="https://github.com/armm29393/vamp-live/releases">ทุกรุ่นที่ออก</a>
+      <a href="https://github.com/armm29393/vamp-live/issues">แจ้งปัญหา</a>
+      <a href="https://github.com/armm29393/vamp-live/tree/main/app/lang">ช่วยแปลภาษา</a>
+      <a href="../index.html" hreflang="en" lang="en">English</a>
+    </nav>
+    <p>Vamp Live ไม่เกี่ยวข้องกับ MultiTracks, Ableton, Apple หรือ Microsoft ชื่อเหล่านี้เป็นเครื่องหมายการค้าของแต่ละเจ้าของ ฟอนต์ไทยคือ Noto Sans Thai ใช้ตาม <a href="../fonts/OFL.txt">SIL Open Font License</a></p>
+  </div>
+</footer>
+
+<button class="mini" type="button" data-look="chorus" hidden><i></i><span></span><b>หยุด</b></button>
+</body>
+</html>
