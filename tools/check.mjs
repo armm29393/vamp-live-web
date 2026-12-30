@@ -64,7 +64,7 @@ const look = (page, size, steps) => new Promise((ok) => {
     p.stderr.on('data', (d) => { out += `wrong: ${d}` })
     p.on('close', () => { rmSync(shot, { force: true }); out.split('\n').filter((l) => l.startsWith('wrong')).forEach((l) => wrong(`${page} ${size}: ${l.slice(7)}`)); ok(out) })
 })
-const WHOLE = ['เซ็ตลิสต์', 'อินเทอร์เฟซ', 'มัลติแทร็ก', 'ดาวน์โหลด', 'คีย์บอร์ด', 'โปรเจกต์', 'เอฟเฟกต์', 'เมโทรนอม', 'โฟลเดอร์', 'ออดิโอ', 'มิกเซอร์', 'เฟดเดอร์', 'แทร็ก', 'รีโมต', 'เทมโป', 'โซโล่', 'ทีละ', 'ที\u2060ละ', 'ข้ามท่อน', 'รายละเอียด', 'Wi-Fi', 'Wi-\u2060Fi', 'Vamp.Live']
+const WHOLE = ['เซ็ตลิสต์', 'อินเทอร์เฟซ', 'มัลติแทร็ก', 'ดาวน์โหลด', 'คีย์บอร์ด', 'โปรเจกต์', 'เอฟเฟกต์', 'เมโทรนอม', 'โฟลเดอร์', 'ออดิโอ', 'มิกเซอร์', 'เฟดเดอร์', 'แทร็ก', 'รีโมต', 'เทมโป', 'โซโล่', 'ทีละ', 'ที\u2060ละ', 'ข้ามท่อน', 'รายละเอียด', 'เบต้า', 'Wi-Fi', 'Wi-\u2060Fi', 'Vamp.Live']
 // what sticks out of the page, or is too large for its own place
 const fits = `(() => { const w = document.documentElement.clientWidth, l = []
   for (const e of document.querySelectorAll('body *')) {
