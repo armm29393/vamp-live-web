@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // The Thai page is for whoever reads Thai first, and for a computer in Thailand that is kept in English, as in the app. A page
+  // can't ask for the country, so the time zone stands in for it. A language that somebody pressed counts more (site.js). Where a
+  // browser keeps nothing, coming from the Thai page says it as well, and whoever goes back to this page wants this one
+  {
+    const read = navigator.languages ?? [], first = read[0] ?? 'en'
+    const home = /^en-th$/i.test(first) || Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Bangkok'
+    let thai = (home && /^en\b/i.test(first)) || /^th\b/i.test(read.find((l) => /^(en|th)\b/i.test(l)))
+    try { thai = (localStorage.getItem('vamp-live-language') ?? (thai ? 'th' : 'en')) === 'th' } catch { /* nothing may be kept */ }
+    const chosen = document.referrer.startsWith(new URL('.', location)) || performance.getEntriesByType('navigation')[0]?.type === 'back_forward'
+    if (thai && !chosen && /^http/.test(location)) location.replace('th/' + location.search + location.hash)
+  }
+</script>
 <title>Vamp Live: multitracks on stage from a Mac or PC</title>
 <meta name="description" content="A free app for bands that play live with multitracks. Loop a section, skip one or go to the next song, always on the downbeat. Click and guide stay in the band’s ears.">
 <link rel="canonical" href="https://armm29393.github.io/vamp-live-web/">

@@ -1,5 +1,6 @@
 // Looks the website over before it goes out: both languages say the same things in the same places, every link leads
-// somewhere, no size of window is too narrow for it, nothing is logged as an error, and the stage at the top really plays.
+// somewhere, no size of window is too narrow for it, nothing is logged as an error, the stage at the top really plays, and
+// everybody begins in their own language.
 //   node tools/check.mjs [<the folder of the website>]      about 20 seconds
 import { spawn } from 'node:child_process'
 import { existsSync, readFileSync, rmSync } from 'node:fs'
@@ -27,7 +28,7 @@ const home = said(text['index.html'], /rel="canonical" href="([^"]+)"/)
 // how large a picture is by its own account
 const large = (f) => { const b = readFileSync(f), at = b.indexOf('VP8 '); return at < 0 ? '?' : `${b.readUInt16LE(at + 14) & 0x3fff}x${b.readUInt16LE(at + 16) & 0x3fff}` }
 for (const p of PAGES) {
-    // English is what opens first, every other language has a folder
+    // English is what opens without a folder, every other language has one
     const lang = p === 'index.html' ? 'en' : dirname(p), own = home + p.replace('index.html', '')
     said(text[p], /<html lang="(\w+)"/) === lang || wrong(`${p} is not in ${lang}`)
     for (const it of [/rel="canonical" href="([^"]+)"/, /property="og:url" content="([^"]+)"/]) said(text[p], it) === own || wrong(`${p} says it is at ${said(text[p], it)}`)
@@ -94,6 +95,10 @@ const press = (s) => `document.querySelector(${JSON.stringify(s)}).click()`
 const step = (n) => `document.querySelectorAll('#stage .step')[${n}].click()`
 const heard = '(() => { const a = stage.ctx.createAnalyser(); a.fftSize = 32768; stage.ears.connect(a); window.ear = a })()'
 const top = `(() => { const x = new Float32Array(32768); ear.getFloatTimeDomainData(x); return Math.max(...x.map(Math.abs)) })()`
+const at = (path, who) => `(() => { const is = location.href.slice(${base.length}); return is === '${path}' ? undefined : 'wrong: ${who} gets /' + is })()`
+/** Somebody who was never here: the languages of their browser, their time zone, and the page they get. */
+const visit = (who, read, zone, path, asked = '') => [`as ${read} ${zone}`, 'localStorage.clear()', `go ${base}${asked}`, at(path, who)]
+const other = [press('.side a[hreflang]'), 'wait 700']
 await Promise.all([
     ...PAGES.map((p) => look(p, '1440x900', sizes.flatMap((s) => [`size ${s}`, fits]))),
     look('index.html', '1440x900', [
@@ -118,6 +123,21 @@ await Promise.all([
         `document.querySelector('.mini').hidden ? 'wrong: no way to stop the song from further down' : undefined`,
         until('is over after the ending', '!stage.playing', 6000), say('and waits at the start', 'stage.at.sec === 0 && stage.at.bar === 0'),
         `document.querySelector('.mini').hidden ? undefined : 'wrong: the way to stop stays when nothing plays'`,
+    ]),
+    look('index.html', '1440x900', [
+        ...visit('who reads Thai', 'th-TH,en', 'UTC', 'th/'),
+        ...visit('who reads Thai and follows a link to a part of the page', 'th', 'Asia/Bangkok', 'th/?a=1#install', '?a=1#install'),
+        ...visit('a computer in Thailand that is in English', 'en-US,en', 'Asia/Bangkok', 'th/'),
+        ...visit('English with the country Thailand', 'en-TH', 'UTC', 'th/'),
+        ...visit('who reads English and then Thai, elsewhere', 'en-US,th-TH', 'Europe/London', ''),
+        ...visit('who reads Japanese in Thailand', 'ja,en', 'Asia/Bangkok', ''),
+        ...visit('who reads neither', 'fr-FR', 'Europe/Paris', ''),
+        ...other, at('th/index.html', 'who pressed Thai'), 'history.back()', 'wait 700', at('', 'who went back'),
+        `go ${base}th/`, `go ${base}`, at('th/', 'who pressed Thai the last time'),
+        ...visit('a Thai', 'th-TH', 'Asia/Bangkok', 'th/'), ...other, at('index.html', 'a Thai who pressed English'),
+        `go ${base}th/`, `go ${base}`, at('', 'a Thai who pressed English the last time'),
+        `before Object.defineProperty(window, 'localStorage', { get() { throw new Error('nothing may be kept') } })`,
+        `go ${base}`, at('th/', 'a Thai whose browser keeps nothing'), ...other, at('index.html', 'a Thai whose browser keeps nothing, who pressed English'),
     ]),
 ])
 server.close()

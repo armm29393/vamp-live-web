@@ -11,9 +11,15 @@ node tools/check.mjs      # looks it over, in about 20 seconds
 
 Open it through `serve.mjs`, as it has no Thai letters when opened straight from its files.
 
+## Which language opens first
+
+The address without a language is the English page. It takes whoever reads Thai to the Thai one, and also a computer that is in English and in the time zone of Thailand. The app goes by the country there, which a website can't see. A language that somebody pressed is remembered by their browser. The script for this is at the top of `docs/index.html`.
+
+So in Thailand `serve.mjs` shows you the Thai page. Press English for the other one.
+
 ## Changing it
 
-Both languages have the same elements in the same order, so change both. Then run `check.mjs`. It compares the languages, follows the links, tries fifteen sizes of window and plays the song at the top. It needs Node 22 and Chrome.
+Both languages have the same elements in the same order, so change both. Then run `check.mjs`. It compares the languages, follows the links, tries fifteen sizes of window, plays the song at the top and comes by as people from different countries. It needs Node 22 and Chrome.
 
 | File | What it does |
 | --- | --- |

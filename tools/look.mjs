@@ -1,8 +1,11 @@
 // Opens a page in a hidden Chrome, for trying the website and for pictures of the phone's page. Needs Node 22 or later.
 //   node tools/look.mjs <address> <picture.png> [<width>x<height>[@<density>]] [<steps in JavaScript>…]
 // Every step runs in the page after the one before it. "wait 500" waits, "size 390x844" makes the window that large, "shot
-// <file>" takes a picture in between, "full" has the last picture show the whole page. What the page logs as an error is
-// printed, and ends this with 1.
+// <file>" takes a picture in between, "full" has the last picture show the whole page, "go <address>" opens another page and
+// "before <JavaScript>" runs in every page from then on, ahead of its own. What the page logs as an error is printed, and ends
+// this with 1.
+// Whoever looks reads English and is far from Thailand, wherever this computer is, since the website takes Thais to its Thai
+// page. "as th-TH,en Asia/Bangkok" is somebody else from then on: the languages of their browser, and their time zone.
 import { spawn } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -15,9 +18,10 @@ if (!picture || !w) {
     process.exit(2)
 }
 const home = mkdtempSync(join(tmpdir(), 'look-'))
+// a page that is gone back to is loaded anew, as on a phone that is short of memory
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${home}`, '--hide-scrollbars', '--mute-audio',
-    '--autoplay-policy=no-user-gesture-required', '--no-first-run', '--disable-extensions', 'about:blank',
+    '--autoplay-policy=no-user-gesture-required', '--no-first-run', '--disable-extensions', '--disable-features=BackForwardCache', 'about:blank',
 ], { stdio: ['ignore', 'ignore', 'pipe'] })
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -59,17 +63,26 @@ try {
     const measure = (width, height) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: +(d ?? 1), mobile: width < 700 })
     await measure(+w, +h)
     // as narrow as a phone is a phone
-    if (+w < 700) await send('Emulation.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' })
-    const there = new Promise((ok) => heard.set('Page.loadEventFired', ok))
-    await send('Page.navigate', { url: address })
-    await there
-    await wait(400)
+    const userAgent = +w < 700 ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+        : (await send('Runtime.evaluate', { expression: 'navigator.userAgent', returnByValue: true })).result.value
+    const be = (acceptLanguage, timezoneId) => Promise.all([send('Emulation.setUserAgentOverride', { userAgent, acceptLanguage }), send('Emulation.setTimezoneOverride', { timezoneId })])
+    const go = async (url) => {
+        const there = new Promise((ok) => heard.set('Page.loadEventFired', ok))
+        await send('Page.navigate', { url })
+        await there
+        await wait(400)
+    }
+    await be('en-US,en', 'UTC')
+    await go(address)
     let whole = false
     for (const s of steps) {
         const [word, rest] = s.split(/\s+(.*)/s)
         if (word === 'wait') await wait(+rest)
         else if (word === 'shot') await shot(rest, false)
         else if (word === 'full') whole = true
+        else if (word === 'go') await go(rest)
+        else if (word === 'as') await be(...rest.split(' '))
+        else if (word === 'before') await send('Page.addScriptToEvaluateOnNewDocument', { source: rest })
         else if (word === 'size') await measure(...rest.split('x').map(Number)).then(() => wait(250))
         else if (word === 'media') await send('Emulation.setEmulatedMedia', { features: rest.split(',').map((f) => ({ name: f.split('=')[0], value: f.split('=')[1] })) })
         else if (word === 'key') {
