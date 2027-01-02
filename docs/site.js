@@ -36,3 +36,57 @@ const bar = document.querySelector('.top')
 const moved = () => bar.classList.toggle('down', scrollY > 8)
 addEventListener('scroll', moved, { passive: true })
 moved()
+
+// the three layouts: one at a time, chosen with the keys above them
+{
+  const keys = document.querySelector('.tabs'), all = [...keys.parentElement.querySelectorAll('figure')], tabs = [...keys.children]
+  const pick = (n) => tabs.forEach((t, i) => {
+    t.setAttribute('aria-selected', i === n)
+    t.tabIndex = i === n ? 0 : -1
+    all[i].hidden = i !== n
+  })
+  keys.setAttribute('role', 'tablist')
+  tabs.forEach((t, i) => {
+    t.setAttribute('role', 'tab')
+    t.onclick = () => pick(i)
+  })
+  keys.onkeydown = (e) => {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]
+    if (!by) return
+    const n = (tabs.indexOf(e.target) + by + tabs.length) % tabs.length
+    pick(n)
+    tabs[n].focus()
+  }
+  pick(0)
+  keys.hidden = false
+}
+
+// any picture of the app, pressed, fills the window; pressed again, or Escape, and it is gone
+{
+  const box = document.createElement('dialog'), big = new Image(), close = document.createElement('button')
+  box.className = 'large'
+  close.type = 'button'
+  close.textContent = '×'
+  close.setAttribute('aria-label', document.documentElement.lang === 'th' ? 'ปิด' : 'Close')
+  box.append(close, big)
+  document.body.append(box)
+  box.onclick = () => box.close()
+  for (const img of document.querySelectorAll('.shot img, .band-wide img, .phones img')) {
+    const open = () => {
+      big.src = img.currentSrc || img.src
+      big.alt = img.alt
+      big.className = img.width > img.height ? 'wide' : ''
+      box.showModal()
+      box.scrollTo(0, 0)
+    }
+    img.classList.add('zoom')
+    img.tabIndex = 0
+    img.setAttribute('role', 'button')
+    img.onclick = open
+    img.onkeydown = (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+      e.preventDefault()
+      open()
+    }
+  }
+}

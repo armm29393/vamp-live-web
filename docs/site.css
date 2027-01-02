@@ -234,8 +234,26 @@ figcaption strong { display: block; font-size: 17px }
 .band-wide + .wrap { margin-top: 32px }
 
 .two { display: grid; gap: 32px }
-.looks { margin-top: 40px }
-.two figure { margin: 0 }
+.looks { display: grid; gap: 32px; margin-top: 40px }
+/* with a script one layout shows at a time, and the keys above it choose */
+.tabs { display: flex; flex-wrap: wrap; gap: 24px; border-bottom: 1px solid var(--line) }
+.tabs[hidden], .looks figure[hidden] { display: none }
+.tabs button { padding: 8px 0; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--less); font-weight: 500 }
+.tabs button:hover, .tabs button[aria-selected=true] { color: var(--say) }
+.tabs button[aria-selected=true] { border-color: var(--say) }
+.tabs:not([hidden]) ~ figure figcaption strong { display: none }
+.tabs:not([hidden]) { margin-bottom: -8px }
+
+/* a picture pressed to see it large */
+img.zoom { cursor: zoom-in }
+.large { width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: none; padding: 0; border: 0; overflow: auto; background: rgb(0 0 0 / .94); cursor: zoom-out; overscroll-behavior: contain }
+.large[open] { display: flex }
+.large::backdrop { background: rgb(0 0 0 / .8) }
+.large img { margin: auto; max-width: calc(100% - 32px); max-height: calc(100% - 32px) }
+/* a wide picture on a narrow screen keeps a size it can be read at, and is moved about with a finger */
+@media (max-width: 639px) { .large img.wide { max-width: none; max-height: none; width: auto; height: 70vh; margin-inline: 0 } }
+.large button { position: fixed; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 999px; background: #262626; color: var(--say); font-size: 22px; line-height: 1; cursor: pointer }
+.two figure, .looks figure { margin: 0 }
 .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px }
 .phones > div { grid-column: 1 / -1 }
 .phones figure { align-self: start }
@@ -289,6 +307,7 @@ figcaption strong { display: block; font-size: 17px }
   h2 { font-size: 40px; line-height: 1.12 }
   .part, .end, .band-wide { margin-top: 144px }
   figure, .rows, .when, .facts, .install, .asked, .import, .looks { margin-top: 48px }
+  .looks figure { margin: 0 }
   .laptop { margin: 48px var(--m) calc(256 * var(--u)) auto }
   .told { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px }
   .told p { margin: 0 }
@@ -300,7 +319,6 @@ figcaption strong { display: block; font-size: 17px }
   .kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px }
   .band-wide img { width: 100% }
   .band-wide + .wrap { margin-top: 40px }
-  .looks { grid-template-columns: 7fr 5fr; align-items: start }
   .phones { grid-template-columns: repeat(2, minmax(0, 280px)); gap: 48px 32px }
   .facts div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 32px }
   .install { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px }
