@@ -33,7 +33,7 @@
 
 *, ::before, ::after { box-sizing: border-box }
 * { margin: 0 }
-html { background: var(--ground); color: var(--less); font: 400 17px/1.5 Noto, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-font-smoothing: antialiased; scroll-behavior: smooth }
+html { background: var(--ground); color: var(--less); font: 400 17px/1.5 Noto, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; scroll-padding-top: 80px }
 html:lang(th) { line-height: 1.75 }
 img, svg { display: block; max-width: 100% }
 img { height: auto }
@@ -63,12 +63,17 @@ h1 span, h2 span { display: inline-block }
 
 /* ---- the first screen */
 
-.top { position: relative; z-index: 2; display: flex; align-items: center; gap: 32px; height: 64px; margin-inline: var(--m); font-size: 15px }
+/* it stays at the top of the window, and takes a ground of its own once the page has moved under it */
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 32px; height: 64px; padding-inline: var(--m); border-bottom: 1px solid transparent; font-size: 15px; transition: background-color .2s, border-color .2s }
+.top.down { background: rgb(0 0 0 / .78); border-color: var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px) }
 .top a { color: var(--less); text-decoration: none; transition: color .15s }
 .top a:hover, .top .brand { color: var(--say) }
-.top .brand { font-size: 17px; font-weight: 600 }
+.top .brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600 }
+.brand::before { content: ""; width: 28px; height: 28px; background: url(img/icon.png) center / contain }
 .top nav { display: none; gap: 24px }
-.side { display: flex; align-items: baseline; gap: 24px; margin-left: auto }
+.side { display: flex; align-items: center; gap: 24px; margin-left: auto }
+.top .dl { display: none; padding: 6px 18px; border-radius: 999px; background: var(--say); color: #141414; font-weight: 600 }
+.top .dl:hover { color: #141414; background: #fff }
 
 .hero { display: flow-root; overflow: clip }
 .say { position: relative; z-index: 1; margin: 24px var(--m) 0 }
@@ -276,7 +281,8 @@ figcaption strong { display: block; font-size: 17px }
 .mini b { color: var(--say); font-weight: 500 }
 
 @media (min-width: 640px) {
-  .top { height: 80px }
+  .top { height: 72px }
+  .top .dl { display: block }
   .say { margin-top: 32px }
   h1 { font-size: 56px }
   h1:lang(th) { font-size: 48px }
@@ -302,7 +308,8 @@ figcaption strong { display: block; font-size: 17px }
 }
 @media (min-width: 1020px) {
   .top nav { display: flex }
-  .top { position: absolute; inset: 0 0 auto }
+  /* it lies over the first screen, which is laid out from the top of the page */
+  .top { position: fixed; inset: 0 0 auto }
   .hero { position: relative; height: calc(900 * var(--u)) }
   .say { position: absolute; left: var(--m); top: calc(116 * var(--u)); width: calc(420 * var(--u)); margin: 0 }
   h1 { font-size: calc(56 * var(--u)); line-height: 1.04 }

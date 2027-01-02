@@ -30,3 +30,9 @@
     try { localStorage.setItem('vamp-live-language', a.hreflang) } catch { /* nothing may be kept */ }
   })
 })()
+
+// the bar at the top takes a ground of its own once the page has moved
+const bar = document.querySelector('.top')
+const moved = () => bar.classList.toggle('down', scrollY > 8)
+addEventListener('scroll', moved, { passive: true })
+moved()
